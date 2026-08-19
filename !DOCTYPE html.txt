@@ -1,0 +1,221 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday 🎂</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #12002f, #4b006e, #ff1493);
+      color: white;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .emoji {
+      font-size: clamp(60px, 15vw, 100px);
+      animation: bounce 1.5s infinite;
+      filter: drop-shadow(0 0 20px #ffd700);
+    }
+
+    h1 {
+      margin-top: 15px;
+      font-size: clamp(40px, 10vw, 75px);
+      background: linear-gradient(90deg, #ffd700, #fff, #ff69b4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2s infinite alternate;
+    }
+
+    h2 {
+      margin-top: 10px;
+      font-size: clamp(22px, 6vw, 38px);
+    }
+
+    p {
+      margin: 20px auto;
+      max-width: 500px;
+      line-height: 1.7;
+      font-size: clamp(16px, 4vw, 20px);
+      color: #ffeef8;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(45deg, #ff1493, #ff69b4);
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 105, 180, .7);
+      transition: .3s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 35px rgba(255, 105, 180, 1);
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      font-size: 25px;
+      animation: floatUp 5s linear forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #ff69b4;
+      }
+      to {
+        text-shadow: 0 0 30px #ffd700, 0 0 50px #ff1493;
+      }
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 25px 15px;
+      }
+
+      button {
+        padding: 13px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="emoji">🎂</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <h2>🎉 Have an Amazing Day! 🎉</h2>
+
+    <p>
+      Wishing you a day filled with happiness, laughter,
+      unforgettable memories and lots of wonderful surprises! 💖
+    </p>
+
+    <button onclick="celebrate()">
+      🎊 Celebrate Again 🎊
+    </button>
+  </div>
+
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script>
+    function celebrate() {
+
+      // Big confetti burst
+      confetti({
+        particleCount: 180,
+        spread: 100,
+        origin: {
+          y: 0.6
+        }
+      });
+
+      // Left side
+      confetti({
+        particleCount: 80,
+        angle: 60,
+        spread: 70,
+        origin: {
+          x: 0,
+          y: 0.7
+        }
+      });
+
+      // Right side
+      confetti({
+        particleCount: 80,
+        angle: 120,
+        spread: 70,
+        origin: {
+          x: 1,
+          y: 0.7
+        }
+      });
+
+      createHearts();
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 15; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerHTML = Math.random() > 0.5 ? "💖" : "✨";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration =
+          (3 + Math.random() * 3) + "s";
+
+        heart.style.fontSize =
+          (18 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 6000);
+      }
+    }
+
+    // Automatically celebrate when page opens
+    window.onload = () => {
+      setTimeout(celebrate, 500);
+    };
+  </script>
+
+</body>
+</html>
